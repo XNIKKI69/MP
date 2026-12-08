@@ -1,182 +1,152 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>6z Mass — DEMO (Educational)</title>
-<style>
-  /* Strong dark + neon red aesthetic, with DEMO watermark to avoid deception */
-  :root{
-    --bg1:#050507; --bg2:#0c0304;
-    --neon:#ff2a4b; --accent:#ff6b88; --muted:#7a7a7a;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}
-  body{
-    background:
-      radial-gradient(1200px 600px at 10% 10%, rgba(255,42,75,0.06), transparent 6%),
-      radial-gradient(1000px 500px at 90% 90%, rgba(255,107,136,0.03), transparent 8%),
-      linear-gradient(180deg,var(--bg1),var(--bg2));
-    color:#eaeaea; display:flex; align-items:center; justify-content:center;
-    padding:28px;
-  }
-
-  .wrap{
-    width:420px; max-width:96%; border-radius:14px; overflow:hidden;
-    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
-    border:1px solid rgba(255,42,75,0.08);
-    box-shadow:0 20px 60px rgba(3,3,3,0.65);
-    position:relative;
-  }
-
-  /* Big DEMO watermark overlay */
-  .watermark{
-    position:absolute; inset:0; pointer-events:none;
-    display:flex; align-items:center; justify-content:center; z-index:50;
-    mix-blend-mode:overlay;
-  }
-  .watermark span{
-    font-size:64px; font-weight:800; color:rgba(255,255,255,0.06);
-    letter-spacing:8px; transform:rotate(-20deg);
-    text-shadow:0 2px 12px rgba(0,0,0,0.6);
-  }
-
-  .panel{padding:18px; position:relative; z-index:10;}
-  .header{
-    display:flex; gap:12px; align-items:center; margin-bottom:6px;
-  }
-  .badge{
-    width:56px; height:56px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,#2a0008,#5a0010); color:var(--neon); font-weight:900; font-size:18px;
-    box-shadow:0 6px 18px rgba(255,42,75,0.06);
-  }
-  .hgroup{line-height:1}
-  .title{font-size:18px; font-weight:700; color:#fff}
-  .sub{font-size:12px; color:var(--muted); margin-top:3px}
-
-  .notice{
-    margin-top:10px; padding:8px 10px; border-radius:8px; background:linear-gradient(90deg, rgba(255,42,75,0.04), rgba(255,107,136,0.02));
-    border:1px solid rgba(255,42,75,0.06); color:#ffd6dc; font-size:13px;
-  }
-
-  .form{margin-top:14px; display:grid; gap:10px}
-  input, select, button{
-    padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.03);
-    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.16));
-    color:#fff; outline:none; font-size:14px;
-  }
-  .controls{display:flex; gap:10px}
-  .controls input{flex:1}
-  .btn{
-    background:linear-gradient(90deg,var(--neon),#ff7a96); color:#100; border:none; cursor:pointer; font-weight:800;
-    box-shadow:0 8px 28px rgba(255,42,75,0.12);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .btn:active{transform:translateY(1px)}
-  .btn.ghost{background:transparent; color:var(--neon); border:1px solid rgba(255,42,75,0.06); font-weight:700}
-
-  .progress{
-    margin-top:12px; height:12px; background:rgba(255,255,255,0.02); border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.4);
-  }
-  .progress > i{display:block;height:100%; width:0%; background:linear-gradient(90deg,var(--neon),#ff9fb0); transition:width .08s linear;}
-
-  .status{margin-top:8px; font-size:13px; color:rgba(255,255,255,0.8); display:flex; justify-content:space-between; align-items:center}
-
-  .log{
-    margin-top:12px; height:230px; overflow:auto; background:#020203; border-radius:10px; padding:12px; font-family:monospace; font-size:13px; color:#ffdfe3;
-    border:1px solid rgba(255,42,75,0.03);
-  }
-
-  /* Subtle animated background lines for 'deadly' vibe */
-  .glitch{
-    pointer-events:none; position:absolute; inset:0; z-index:5; opacity:0.06;
-    background-image:linear-gradient(transparent 50%, rgba(255,255,255,0.03) 50%);
-    background-size:100% 6px;
-    mix-blend-mode:overlay;
-    animation: drift 6s linear infinite;
-  }
-  @keyframes drift{ from{background-position:0 0} to{background-position:0 60px} }
-
-  /* small responsive */
-  @media (max-width:420px){ .wrap{width:96%} .watermark span{font-size:44px} }
-
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="watermark"><span>DEMO</span></div>
-    <div class="glitch"></div>
-
-    <div class="panel">
-      <div class="header">
-        <div class="badge">6z</div>
-        <div class="hgroup">
-          <div class="title">6z Mass</div>
-          <div class="sub">DEMO PANEL — FOR EDUCATIONAL USE ONLY</div>
-        </div>
-      </div>
-
-      <div class="notice">This is a visual demonstration only. It performs no real actions. Do not use to deceive others.</div>
-
-      <div class="form">
-        <input id="target" placeholder="Target username (optional)" />
-        <div class="controls">
-          <input id="count" type="number" min="1" value="100" />
-          <button id="start" class="btn">LAUNCH</button>
-        </div>
-
-        <div class="progress"><i id="bar"></i></div>
-        <div class="status"><span id="stText">Idle</span><small id="pct">0%</small></div>
-
-        <div id="log" class="log"></div>
-      </div>
-    </div>
-  </div>
-
-<script>
-  // Safe demo script — obvious DEMO watermark and notice included.
-  const btn = document.getElementById('start');
-  const bar = document.getElementById('bar');
-  const log = document.getElementById('log');
-  const pct = document.getElementById('pct');
-  const stText = document.getElementById('stText');
-
-  function appendLine(t){
-    log.innerText += t + "\\n";
-    log.scrollTop = log.scrollHeight;
-  }
-
-  function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-
-  async function run(total){
-    // safety: clamp
-    if(total < 1) total = 1;
-    if(total > 2000) total = 2000;
-
-    bar.style.width = '0%'; pct.innerText = '0%';
-    log.innerText = '';
-    appendLine('aye one rep0'); // first message requested
-    await sleep(450);
-
-    stText.innerText = 'Running';
-    for(let i=1;i<=total;i++){
-      appendLine(i + ' rep0 done');
-      let progress = Math.round((i/total)*100);
-      bar.style.width = progress + '%';
-      pct.innerText = progress + '%';
-      // varying delay for realism
-      await sleep(30 + Math.random()*90);
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8f5" />
+  <title>A little note for my bestie</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #332b36;
+      --muted: #766b78;
+      --rose: #ce7186;
+      --rose-dark: #a94e67;
+      --cream: #fffaf5;
+      --line: rgba(91, 61, 78, .12);
     }
 
-    stText.innerText = 'Completed';
-    appendLine('');
-    appendLine('All processes completed (demo only).');
-  }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 14%, rgba(244, 191, 197, .42), transparent 34%),
+        radial-gradient(ellipse at 90% 82%, rgba(246, 218, 180, .48), transparent 32%),
+        #fff8f5;
+      font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-  btn.addEventListener('click',()=>{
-    const c = parseInt(document.getElementById('count').value) || 100;
-    run(c).catch(e=>console.error(e));
-  });
-</script>
+    .sparkles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .sparkle { position: absolute; color: rgba(185, 112, 132, .42); animation: float 7s ease-in-out infinite; }
+    .sparkle:nth-child(1) { top: 12%; left: 12%; font-size: 25px; }
+    .sparkle:nth-child(2) { top: 20%; right: 14%; font-size: 17px; animation-delay: -2s; }
+    .sparkle:nth-child(3) { bottom: 14%; left: 17%; font-size: 19px; animation-delay: -4s; }
+    .sparkle:nth-child(4) { bottom: 20%; right: 12%; font-size: 26px; animation-delay: -1s; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(12deg); } }
+
+    main {
+      position: relative;
+      width: min(100%, 620px);
+      padding: clamp(30px, 7vw, 58px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .79);
+      box-shadow: 0 24px 80px rgba(109, 72, 83, .13), 0 3px 12px rgba(109, 72, 83, .06);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: arrive .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 8px 13px;
+      border: 1px solid rgba(206, 113, 134, .18);
+      border-radius: 999px;
+      color: var(--rose-dark);
+      background: #fff6f5;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .heart { display: grid; width: 70px; height: 70px; margin: 0 auto 20px; place-items: center; border-radius: 24px; color: #b95e76; background: linear-gradient(145deg, #fff0ef, #fde4e4); font-size: 34px; transform: rotate(-5deg); }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.35rem, 8vw, 4.2rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.04; }
+    h1 span { color: var(--rose-dark); font-style: italic; }
+    .intro { max-width: 430px; margin: 20px auto 0; color: var(--muted); font-size: 1.02rem; line-height: 1.75; }
+
+    .letter {
+      margin: 29px 0 0;
+      padding: 21px 23px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,249,247,.95), rgba(255,255,255,.9));
+      text-align: left;
+    }
+    .letter p { margin: 0; color: #514653; font-size: .97rem; line-height: 1.8; }
+    .letter p + p { margin-top: 12px; }
+    .signature { color: var(--rose-dark) !important; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem !important; font-style: italic; }
+
+    .question { margin: 30px 0 15px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 4vw, 1.7rem); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
+    button { min-height: 48px; padding: 12px 19px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    button:hover { transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #6f4a61; outline-offset: 3px; }
+    .primary { color: white; background: linear-gradient(135deg, #c96f84, #ac526b); box-shadow: 0 8px 20px rgba(172, 82, 107, .24); }
+    .primary:hover { box-shadow: 0 11px 25px rgba(172, 82, 107, .32); }
+    .secondary { color: #685965; border: 1px solid var(--line); background: rgba(255,255,255,.85); }
+    .reply { min-height: 1.6em; margin: 17px 0 0; color: var(--rose-dark); font-size: .95rem; line-height: 1.6; }
+    .footer { margin: 28px 0 0; color: #9b8e99; font-size: .78rem; }
+
+    @media (max-width: 480px) {
+      body { padding: 20px 13px; }
+      main { border-radius: 24px; }
+      .letter { padding: 18px; }
+      .actions { flex-direction: column; }
+      .actions button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">
+    <span class="sparkle">✦</span><span class="sparkle">✧</span>
+    <span class="sparkle">✧</span><span class="sparkle">✦</span>
+  </div>
+
+  <main>
+    <p class="eyebrow">A little note, just for you <span aria-hidden="true">♡</span></p>
+    <div class="heart" aria-hidden="true">♡</div>
+    <h1>Hey, <span>bestie.</span></h1>
+    <p class="intro">I made you a tiny corner of the internet because there’s something important I want to say—with no pressure to answer before you’re ready.</p>
+
+    <section class="letter" aria-label="My apology">
+      <p>I’m really sorry for hurting you. I’ve been thinking about what happened, and I understand that I let you down. You deserved more care from me.</p>
+      <p>I care about you and our friendship so much. I’m not asking you to pretend everything is okay or to forgive me right away. I want to listen, own my part, and do better—if and when you’re ready.</p>
+      <p class="signature">I miss you, and I’m here. ♡</p>
+    </section>
+
+    <h2 class="question">Would you let me try to make things right?</h2>
+    <div class="actions">
+      <button class="primary" id="talkButton" type="button">Okay, let’s talk 💌</button>
+      <button class="secondary" id="timeButton" type="button">I need a little time</button>
+    </div>
+    <p class="reply" id="reply" role="status" aria-live="polite"></p>
+    <p class="footer">No pressure, no rush. Your feelings matter to me.</p>
+  </main>
+
+  <script>
+    const reply = document.getElementById('reply');
+
+    document.getElementById('talkButton').addEventListener('click', () => {
+      reply.textContent = 'Thank you for giving me a chance. I’m ready to listen whenever you are. ♡';
+    });
+
+    document.getElementById('timeButton').addEventListener('click', () => {
+      reply.textContent = 'Of course. Take all the time you need—I’ll respect your space. ♡';
+    });
+  </script>
 </body>
 </html>
